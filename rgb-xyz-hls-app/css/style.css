@@ -1,0 +1,303 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    color: #222;
+}
+
+.app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    margin: 0 0 5px;
+    font-size: 28px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+}
+
+button {
+    padding: 9px 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f5f5f5;
+}
+.card,
+.model-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+.palette-section {
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+#hexValue {
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.palette-wrap {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+#palette {
+    display: block;
+    width: 100%;
+    height: 320px;
+    cursor: crosshair;
+}
+
+.cursor {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 3px black;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+.hue-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 60px;
+    gap: 10px;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.hue-row label,
+.color-input-row label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#hueSlider {
+    width: 100%;
+}
+
+#hueValue {
+    text-align: right;
+}
+.color-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#colorPicker {
+    width: 45px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #ccc;
+}
+
+#hexInput {
+    width: 110px;
+    padding: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: monospace;
+}
+
+.hint {
+    color: #777;
+    font-size: 13px;
+}
+
+.models {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.model-card {
+    padding: 18px;
+}
+
+.model-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.model-badge {
+    font-size: 11px;
+    padding: 4px 7px;
+    background: #eee;
+    border-radius: 10px;
+}
+
+.rgb {
+    border-top: 3px solid #e74c3c;
+}
+
+.xyz {
+    border-top: 3px solid #3498db;
+}
+
+.hls {
+    border-top: 3px solid #9b59b6;
+}
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.control > div {
+    display: grid;
+    grid-template-columns: 25px 1fr 55px;
+    gap: 8px;
+    align-items: center;
+}
+
+.control label {
+    font-weight: bold;
+}
+
+.number {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.range {
+    width: 100%;
+    margin-top: 7px;
+}
+
+output {
+    text-align: right;
+    color: #555;
+    font-family: monospace;
+}
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 55px 1fr auto;
+    gap: 15px;
+    align-items: center;
+}
+
+.result-color {
+    width: 55px;
+    height: 55px;
+    border-radius: 7px;
+    border: 1px solid #ddd;
+}
+
+.result-label {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 4px;
+}
+
+.result-values {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.result-values strong,
+.result-values span {
+    font-family: monospace;
+}
+
+.result-values span {
+    color: #555;
+}
+.warning {
+    max-width: 350px;
+    padding: 8px 10px;
+    border: 1px solid #e0c36a;
+    background: #fff8dc;
+    color: #735d18;
+    border-radius: 5px;
+    font-size: 12px;
+}
+footer {
+    padding: 15px 2px;
+    color: #777;
+    font-size: 12px;
+}
+@media (max-width: 850px) {
+    .models {
+        grid-template-columns: 1fr;
+    }
+
+    .result {
+        grid-template-columns: 55px 1fr;
+    }
+
+    .warning {
+        grid-column: 1 / -1;
+        max-width: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .app {
+        padding: 12px;
+    }
+
+    header {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    #palette {
+        height: 280px;
+    }
+
+    .hue-row {
+        grid-template-columns: 70px 1fr 50px;
+    }
+}

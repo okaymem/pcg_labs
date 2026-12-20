@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RGB ↔ XYZ ↔ HLS</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>RGB ↔ XYZ ↔ HLS</h1>
+        <p>Интерактивное преобразование цветовых моделей · D65 / sRGB</p>
+      </div>
+      <button id="resetBtn" class="ghost">Сбросить</button>
+    </header>
+
+    <section class="palette-section card">
+      <div class="section-title">
+        <h2>Палитра</h2>
+        <span id="hexValue">#3366CC</span>
+      </div>
+
+      <div class="palette-wrap">
+        <canvas id="palette" width="900" height="360" aria-label="Палитра насыщенность/светлота"></canvas>
+        <div id="paletteCursor" class="cursor"></div>
+      </div>
+
+      <div class="hue-row">
+        <label for="hueSlider">Оттенок H</label>
+        <input id="hueSlider" type="range" min="0" max="360" step="1" value="220">
+        <output id="hueValue">220°</output>
+      </div>
+
+      <div class="color-input-row">
+        <label for="colorPicker">HTML / RGB</label>
+        <input id="colorPicker" type="color" value="#3366cc">
+        <input id="hexInput" type="text" value="#3366CC" maxlength="7" spellcheck="false">
+        <span class="hint">Можно выбрать цвет мышью, через системную палитру или ввести HEX.</span>
+      </div>
+    </section>
+
+    <main class="models">
+      <section class="model-card rgb">
+        <div class="model-head">
+          <div>
+            <h2>RGB</h2>
+            <p>R, G, B · 0…255</p>
+          </div>
+          <span class="model-badge">экранный цвет</span>
+        </div>
+        <div class="controls">
+          <div class="control" data-model="rgb" data-key="r">
+            <div><label>R</label><input class="number" type="number" min="0" max="255" step="1" value="51"><output>51</output></div>
+            <input class="range" type="range" min="0" max="255" step="1" value="51">
+          </div>
+          <div class="control" data-model="rgb" data-key="g">
+            <div><label>G</label><input class="number" type="number" min="0" max="255" step="1" value="102"><output>102</output></div>
+            <input class="range" type="range" min="0" max="255" step="1" value="102">
+          </div>
+          <div class="control" data-model="rgb" data-key="b">
+            <div><label>B</label><input class="number" type="number" min="0" max="255" step="1" value="204"><output>204</output></div>
+            <input class="range" type="range" min="0" max="255" step="1" value="204">
+          </div>
+        </div>
+      </section>
+
+      <section class="model-card xyz">
+        <div class="model-head">
+          <div>
+            <h2>XYZ</h2>
+            <p>X, Y, Z · 0…100</p>
+          </div>
+          <span class="model-badge">МКО / D65</span>
+        </div>
+        <div class="controls">
+          <div class="control" data-model="xyz" data-key="x">
+            <div><label>X</label><input class="number" type="number" min="0" max="100" step="0.01" value="20.52"><output>20.52</output></div>
+            <input class="range" type="range" min="0" max="100" step="0.01" value="20.52">
+          </div>
+          <div class="control" data-model="xyz" data-key="y">
+            <div><label>Y</label><input class="number" type="number" min="0" max="100" step="0.01" value="16.67"><output>16.67</output></div>
+            <input class="range" type="range" min="0" max="100" step="0.01" value="16.67">
+          </div>
+          <div class="control" data-model="xyz" data-key="z">
+            <div><label>Z</label><input class="number" type="number" min="0" max="100" step="0.01" value="54.45"><output>54.45</output></div>
+            <input class="range" type="range" min="0" max="100" step="0.01" value="54.45">
+          </div>
+        </div>
+      </section>
+
+      <section class="model-card hls">
+        <div class="model-head">
+          <div>
+            <h2>HLS</h2>
+            <p>H · 0…360°, L/S · 0…100%</p>
+          </div>
+          <span class="model-badge">тон / светлота</span>
+        </div>
+        <div class="controls">
+          <div class="control" data-model="hls" data-key="h">
+            <div><label>H</label><input class="number" type="number" min="0" max="360" step="1" value="220"><output>220°</output></div>
+            <input class="range" type="range" min="0" max="360" step="1" value="220">
+          </div>
+          <div class="control" data-model="hls" data-key="l">
+            <div><label>L</label><input class="number" type="number" min="0" max="100" step="0.01" value="50"><output>50%</output></div>
+            <input class="range" type="range" min="0" max="100" step="1" value="50">
+          </div>
+          <div class="control" data-model="hls" data-key="s">
+            <div><label>S</label><input class="number" type="number" min="0" max="100" step="0.01" value="60"><output>60%</output></div>
+            <input class="range" type="range" min="0" max="100" step="1" value="60">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="result card">
+      <div class="result-color" id="resultColor"></div>
+      <div>
+        <div class="result-label">Текущий цвет</div>
+        <div class="result-values">
+          <strong id="resultHex">#3366CC</strong>
+          <span id="resultRgb">RGB(51, 102, 204)</span>
+        </div>
+      </div>
+      <div id="warning" class="warning" hidden></div>
+    </section>
+
+    <footer>
+      <span>RGB → XYZ: sRGB, D65 · XYZ → RGB: обратная матрица · RGB ↔ HLS: стандартная HLS-конверсия</span>
+    </footer>
+  </div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
