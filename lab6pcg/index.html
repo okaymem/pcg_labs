@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лаб. 6a/6b — Трёхмерная буква Ш</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="panel">
+        <h3>Буква «Ш»</h3>
+
+        <fieldset>
+            <legend>Масштабирование</legend>
+            <label>X <input id="sx" type="range" min="0.2" max="3" step="0.05" value="1"></label>
+            <label>Y <input id="sy" type="range" min="0.2" max="3" step="0.05" value="1"></label>
+            <label>Z <input id="sz" type="range" min="0.2" max="3" step="0.05" value="1"></label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Перенос</legend>
+            <label>X <input id="tx" type="range" min="-5" max="5" step="0.1" value="0"></label>
+            <label>Y <input id="ty" type="range" min="-5" max="5" step="0.1" value="0"></label>
+            <label>Z <input id="tz" type="range" min="-5" max="5" step="0.1" value="0"></label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Вращение вокруг произвольной оси</legend>
+            <label>Угол (°) <input id="angle" type="range" min="0" max="360" step="1" value="0"></label>
+            <label>Ось X <input id="ax" type="number" step="0.1" value="1"></label>
+            <label>Ось Y <input id="ay" type="number" step="0.1" value="1"></label>
+            <label>Ось Z <input id="az" type="number" step="0.1" value="0"></label>
+        </fieldset>
+
+        <button id="reset">Сброс</button>
+    </div>
+</body>
+<script src="main.js"></script>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа — Вариант 4</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Обработка цифровых изображений — Вариант 4</h1>
+        <p>Гистограмма + линейное контрастирование | Сегментация: точки, линии, края</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="tab1">Контраст и гистограмма</button>
+        <button class="tab-btn" data-tab="tab2">Сегментация</button>
+    </div>
+
+    <div id="tab1" class="tab-content active">
+        <div class="panel">
+            <div class="controls">
+                <label>Загрузить изображение:
+                    <input type="file" id="file1" accept="image/*">
+                </label>
+
+                <fieldset>
+                    <legend>Гистограмма</legend>
+                    <button id="btnHist">Показать гистограмму</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Линейное контрастирование</legend>
+                    <label>Мин. яркость: <input type="range" id="lcMin" min="0" max="255" value="0"></label>
+                    <label>Макс. яркость: <input type="range" id="lcMax" min="0" max="255" value="255"></label>
+                    <button id="btnLinear">Применить</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Эквализация гистограммы</legend>
+                    <button id="btnEqRGB">Эквализация RGB</button>
+                    <button id="btnEqHSV">Эквализация HSV</button>
+                    <button id="btnCLAHE">CLAHE (адаптивная)</button>
+                </fieldset>
+
+                <button id="btnReset1" class="reset">Сбросить к оригиналу</button>
+            </div>
+
+            <div class="images">
+                <div class="img-box">
+                    <h3>Оригинал</h3>
+                    <canvas id="canvasOrig1"></canvas>
+                </div>
+                <div class="img-box">
+                    <h3>Результат</h3>
+                    <canvas id="canvasRes1"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="hist-container">
+            <h3>Гистограмма</h3>
+            <canvas id="histCanvas" width="800" height="250"></canvas>
+        </div>
+    </div>
+
+    <div id="tab2" class="tab-content">
+        <div class="panel">
+            <div class="controls">
+                <label>Загрузить изображение:
+                    <input type="file" id="file2" accept="image/*">
+                </label>
+
+                <fieldset>
+                    <legend>Обнаружение точек (Лаплас)</legend>
+                    <label>Порог: <input type="range" id="ptThresh" min="1" max="200" value="40"></label>
+                    <span id="ptThreshVal">40</span>
+                    <button id="btnPoints">Найти точки</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Обнаружение краёв (Кэнни)</legend>
+                    <label>Низкий порог: <input type="range" id="cannyLow" min="1" max="255" value="50"></label>
+                    <span id="cannyLowVal">50</span>
+                    <label>Высокий порог: <input type="range" id="cannyHigh" min="1" max="255" value="150"></label>
+                    <span id="cannyHighVal">150</span>
+                    <button id="btnCanny">Найти края</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Обнаружение линий (Хаф)</legend>
+                    <label>Мин. длина: <input type="range" id="houghMinLen" min="10" max="300" value="50"></label>
+                    <span id="houghMinLenVal">50</span>
+                    <label>Макс. разрыв: <input type="range" id="houghMaxGap" min="1" max="50" value="10"></label>
+                    <span id="houghMaxGapVal">10</span>
+                    <label>Порог голосов: <input type="range" id="houghThresh" min="10" max="200" value="60"></label>
+                    <span id="houghThreshVal">60</span>
+                    <button id="btnLines">Найти линии</button>
+                </fieldset>
+
+                <button id="btnReset2" class="reset">Сбросить к оригиналу</button>
+            </div>
+
+            <div class="images">
+                <div class="img-box">
+                    <h3>Оригинал</h3>
+                    <canvas id="canvasOrig2"></canvas>
+                </div>
+                <div class="img-box">
+                    <h3>Результат</h3>
+                    <canvas id="canvasRes2"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="status"></div>
+
+    <script src="js/buffer.js"></script>
+    <script src="js/algorithms.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Лабораторная 5 — Отсечение отрезков</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Лабораторная 5 — Отсечение отрезков</h1>
+  </header>
+
+  <div class="layout">
+    <aside class="panel">
+      <h2>Входные данные</h2>
+
+      <label for="fileInput">Загрузить файл (.txt)</label>
+      <input type="file" id="fileInput" accept=".txt">
+
+      <label for="dataInput">Или вставьте данные вручную</label>
+      <textarea id="dataInput" spellcheck="false"></textarea>
+
+      <label for="convexInput">Выпуклый многоугольник (Сайрус–Бек)</label>
+      <input type="text" id="convexInput" placeholder="x1,y1; x2,y2; x3,y3; ...">
+
+      <div class="row">
+        <button id="runBtn">Выполнить</button>
+        <button id="demoBtn" class="secondary">Демо-данные</button>
+      </div>
+
+      <div class="legend">
+        <div><span class="swatch" style="background:#2c3e50"></span> Отсекающее окно</div>
+        <div><span class="swatch" style="background:#c0392b"></span> Исходные отрезки</div>
+        <div><span class="swatch" style="background:#27ae60"></span> Видимые части (окно, Сазерленд–Коэн)</div>
+        <div><span class="swatch" style="background:#e67e22"></span> Видимые части (многоугольник, Сайрус–Бек)</div>
+      </div>
+
+      <div class="stats" id="stats">Статистика появится после выполнения.</div>
+      <div class="hint">
+        ε-сравнения: 10⁻⁷. Все геометрические операции устойчивы к вырожденным случаям.
+      </div>
+    </aside>
+
+    <main class="canvas-wrap">
+      <canvas id="canvas"></canvas>
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

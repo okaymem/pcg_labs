@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЛР №4 — Базовые растровые алгоритмы</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <h1>ЛР №4: Базовые растровые алгоритмы (Виртуальный растр)</h1>
+  <div class="tabs">
+    <button class="tab-btn active" id="tabEditorBtn">Интерактивная сетка</button>
+    <button class="tab-btn" id="tabBenchBtn">Бенчмарк (100k+ примитивов)</button>
+  </div>
+</header>
+
+<!-- ВКЛАДКА 1: ИНТЕРАКТИВНЫЙ РЕДАКТОР -->
+<div class="container" id="editorView">
+  <aside class="sidebar">
+    <div class="group">
+      <label>Алгоритм растеризации</label>
+      <select id="algoSelect">
+        <option value="step">1. Пошаговый алгоритм (y = kx + b)</option>
+        <option value="dda">2. Алгоритм ЦДА (DDA)</option>
+        <option value="bresenham" selected>3. Алгоритм Брезенхема (Отрезок, 8 октантов)</option>
+        <option value="circle">4. Алгоритм Брезенхема (Окружность)</option>
+        <option value="wu">5. Алгоритм Ву (Сглаживание / Anti-Aliasing)</option>
+        <option value="castle">6. Алгоритм Кастла-Питвея (Квадратичная дуга)</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <div class="group">
+        <label id="lblX0">X0 (Начало)</label>
+        <input type="number" id="x0" value="-12" min="-40" max="40" />
+      </div>
+      <div class="group">
+        <label id="lblY0">Y0 (Начало)</label>
+        <input type="number" id="y0" value="-7" min="-40" max="40" />
+      </div>
+    </div>
+
+    <div class="row" id="endPointRow">
+      <div class="group">
+        <label id="lblX1">X1 (Конец)</label>
+        <input type="number" id="x1" value="14" min="-40" max="40" />
+      </div>
+      <div class="group">
+        <label id="lblY1">Y1 (Конец)</label>
+        <input type="number" id="y1" value="9" min="-40" max="40" />
+      </div>
+    </div>
+
+    <div class="row" id="radiusRow" style="display:none;">
+      <div class="group">
+        <label>Радиус R</label>
+        <input type="number" id="radius" value="11" min="0" max="35" />
+      </div>
+    </div>
+
+    <div class="group">
+      <label>Масштаб сетки (пикселей на ячейку): <span id="scaleVal">18</span>px</label>
+      <input type="range" id="scaleRange" min="8" max="34" value="18" />
+    </div>
+
+    <div class="row">
+      <button class="btn" id="renderBtn">Построить</button>
+      <button class="btn secondary" id="resetBtn">Сброс</button>
+    </div>
+
+    <div class="hint-box">
+      <strong>Привязка координат:</strong><br>
+      Целочисленная координата <code>(x, y)</code> привязана к <b>центру</b> квадрата дискретной сетки <code>[x, x+1] × [y, y+1]</code>. ЛКМ по сетке — первая точка, Shift+ЛКМ (или ПКМ) — вторая точка.
+    </div>
+
+    <div class="hint-box" id="wuExplanation" style="display:none;">
+      <strong>Пояснение алгоритма Ву:</strong><br>
+      На каждом шаге закрашиваются <b>2 соседних пикселя</b> с интенсивностями <code>1 - frac(y)</code> и <code>frac(y)</code>, что устраняет ступенчатость (алиасинг). Наведите мышь на пиксели, чтобы увидеть их точный Alpha-канал.
+    </div>
+  </aside>
+
+  <main class="main-view">
+    <canvas id="gridCanvas" width="760" height="580"></canvas>
+    <div class="info-bar" id="statusBar">Готово. Наведите курсор на сетку, чтобы увидеть координаты ячейки.</div>
+  </main>
+</div>
+
+<!-- ВКЛАДКА 2: БЕНЧМАРК ПРОИЗВОДИТЕЛЬНОСТИ -->
+<div id="benchmarkView">
+  <div class="bench-controls">
+    <button class="btn" id="runBenchBtn">Запустить Стресс-тест (100 000 отрезков + 50 000 окружностей)</button>
+    <span id="benchStatus" class="muted-text">Замеры выполняются на чистом виртуальном растре (Float64Array) без отрисовки UI через performance.now().</span>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>График 1: Время от количества примитивов (мс)</h3>
+      <canvas id="chartCount" class="chart-canvas" width="520" height="300"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>График 2: Время от длины отрезка (20 000 отрезков, мс)</h3>
+      <canvas id="chartLength" class="chart-canvas" width="520" height="300"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <h3>Сводная таблица результатов (100 000 отрезков / 50 000 окружностей)</h3>
+    <table id="benchTable">
+      <thead>
+        <tr>
+          <th>Алгоритм</th>
+          <th>Примитивов</th>
+          <th>Затраченное время (мс)</th>
+          <th>Скорость (примитивов / сек)</th>
+          <th>Вычислительная особенность</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5" style="text-align:center; color:var(--muted);">Нажмите «Запустить Стресс-тест» для получения данных</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
