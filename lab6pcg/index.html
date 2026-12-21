@@ -1,41 +1,72 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Лаб. 6a/6b — Трёхмерная буква Ш</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<meta charset="UTF-8">
+<title>Лаб. 6 — Буква Ш + процедурная 3D-деталь</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="canvas-container"></div>
+<div id="app">
+    <div id="viewports">
+        <div class="vp" id="vp0"><span class="vp-label">Спереди (Oxy)</span></div>
+        <div class="vp" id="vp1"><span class="vp-label">Сверху (Oxz)</span></div>
+        <div class="vp" id="vp2"><span class="vp-label">Сбоку (Oyz)</span></div>
+        <div class="vp" id="vp3"><span class="vp-label">Перспектива</span></div>
+    </div>
 
     <div id="panel">
-        <h3>Буква «Ш»</h3>
+        <h3>Генерация и управление</h3>
 
         <fieldset>
-            <legend>Масштабирование</legend>
-            <label>X <input id="sx" type="range" min="0.2" max="3" step="0.05" value="1"></label>
-            <label>Y <input id="sy" type="range" min="0.2" max="3" step="0.05" value="1"></label>
-            <label>Z <input id="sz" type="range" min="0.2" max="3" step="0.05" value="1"></label>
+            <legend>Процедурная деталь</legend>
+            <label>Seed <input id="seed" type="number" value="42"></label>
+            <button id="gen">Сгенерировать</button>
         </fieldset>
 
         <fieldset>
-            <legend>Перенос</legend>
-            <label>X <input id="tx" type="range" min="-5" max="5" step="0.1" value="0"></label>
-            <label>Y <input id="ty" type="range" min="-5" max="5" step="0.1" value="0"></label>
-            <label>Z <input id="tz" type="range" min="-5" max="5" step="0.1" value="0"></label>
+            <legend>Базовые преобразования</legend>
+            <label>Перенос X <input id="tx" type="range" min="-5" max="5" step="0.1" value="0"></label>
+            <label>Перенос Y <input id="ty" type="range" min="-5" max="5" step="0.1" value="0"></label>
+            <label>Перенос Z <input id="tz" type="range" min="-5" max="5" step="0.1" value="0"></label>
+            <label>Масштаб X <input id="sx" type="range" min="-2" max="2" step="0.05" value="1"></label>
+            <label>Масштаб Y <input id="sy" type="range" min="-2" max="2" step="0.05" value="1"></label>
+            <label>Масштаб Z <input id="sz" type="range" min="-2" max="2" step="0.05" value="1"></label>
+            <label>Поворот X (°) <input id="rx" type="range" min="-180" max="180" step="1" value="0"></label>
+            <label>Поворот Y (°) <input id="ry" type="range" min="-180" max="180" step="1" value="0"></label>
+            <label>Поворот Z (°) <input id="rz" type="range" min="-180" max="180" step="1" value="0"></label>
         </fieldset>
 
         <fieldset>
-            <legend>Вращение вокруг произвольной оси</legend>
-            <label>Угол (°) <input id="angle" type="range" min="0" max="360" step="1" value="0"></label>
-            <label>Ось X <input id="ax" type="number" step="0.1" value="1"></label>
-            <label>Ось Y <input id="ay" type="number" step="0.1" value="1"></label>
-            <label>Ось Z <input id="az" type="number" step="0.1" value="0"></label>
+            <legend>Вращение вокруг произвольной оси P₁P₂</legend>
+            <label>P₁ X <input id="p1x" type="number" step="0.1" value="0"></label>
+            <label>P₁ Y <input id="p1y" type="number" step="0.1" value="0"></label>
+            <label>P₁ Z <input id="p1z" type="number" step="0.1" value="0"></label>
+            <label>P₂ X <input id="p2x" type="number" step="0.1" value="1"></label>
+            <label>P₂ Y <input id="p2y" type="number" step="0.1" value="0"></label>
+            <label>P₂ Z <input id="p2z" type="number" step="0.1" value="0"></label>
+            <label>Угол (°) <input id="ang" type="range" min="-180" max="180" step="1" value="0"></label>
         </fieldset>
 
-        <button id="reset">Сброс</button>
+        <fieldset>
+            <legend>Свет</legend>
+            <label>Lx <input id="lx" type="range" min="-1" max="1" step="0.05" value="0.4"></label>
+            <label>Ly <input id="ly" type="range" min="-1" max="1" step="0.05" value="0.6"></label>
+            <label>Lz <input id="lz" type="range" min="-1" max="1" step="0.05" value="0.7"></label>
+        </fieldset>
+
+        <button id="reset">Сброс преобразований</button>
+
+        <fieldset>
+            <legend>Матрица моделирования M (4×4)</legend>
+            <table id="mat"></table>
+        </fieldset>
+
+        <fieldset>
+            <legend>Диагностика</legend>
+            <div id="diag"></div>
+        </fieldset>
     </div>
-</body>
+</div>
 <script src="main.js"></script>
+</body>
 </html>
